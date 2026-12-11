@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import datetime as dt
-import html
+import re
 import json
 import os
 from pathlib import Path
@@ -45,44 +45,43 @@ def collect():
     return data
 
 def render(d):
-    s=['<svg xmlns="http://www.w3.org/2000/svg" width="840" height="292" viewBox="0 0 840 292" role="img"><title>Public engineering activity and endpoint monitoring</title>']
-    def box(x,y,w,h,fill='#161b22',stroke='#30363d',r=8):
-        s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}"/>')
-    def text(x,y,value,size=13,color='#e6edf3',weight=400,anchor='start'):
-        s.append(f'<text x="{x}" y="{y}" font-family="Arial,Helvetica,sans-serif" font-size="{size}" fill="{color}" font-weight="{weight}" text-anchor="{anchor}">{html.escape(str(value))}</text>')
-    def line(x,y,x2,y2):
-        s.append(f'<path d="M{x} {y}L{x2} {y2}" stroke="#30363d"/>')
-    def num(v): return '—' if v is None else str(v)
-    muted='#9da7b3'; green='#b6f36b'; white='#e6edf3'; blue='#79c0ff'
-    box(.5,.5,839,291,'#0d1117','#30363d',12)
-    text(18,25,'ACTIVITY / PUBLIC SIGNALS',11,muted,700)
-    text(822,25,d['updated'],10,muted,400,'end')
-    u=d['user'];r=d['repos'];days=d['days'];p=d['probe']
-    for x,label,value,color in [(16,'Repositories',num(u.get('public_repos')),white),(220,'Followers',num(u.get('followers')),white),(424,'Contributions / 30d',num(sum(a['contributionCount'] for a in days) if days else None),green),(628,'Endpoint latency',str(p['ms'])+' ms' if p.get('ms') is not None else '—',blue)]:
-        box(x,39,196,75);text(x+12,60,label,12,muted);text(x+12,94,value,26,color,700)
-    box(16,126,504,146);box(532,126,292,146)
-    text(30,148,'Contribution history',13,white,700)
-    text(506,148,'Last 30 days',10,muted,400,'end')
+    u=d['user']; days=d['days']; p=d['probe']
+    def n(v): return '—' if v is None else str(v)
+    status={'REACHABLE':'Reachable','HTTP ERROR':'HTTP error','NO RESPONSE':'No response','UNAVAILABLE':'Unavailable'}.get(p['label'],'Not checked')
+    latency=str(p['ms'])+' ms' if p.get('ms') is not None else '—'
+    activity=n(sum(a['contributionCount'] for a in days) if days else None)
+    lines=[
+        '| Public repos | Contributions · 30d | Followers |',
+        '| :---: | :---: | :---: |',
+        f"| **{n(u.get('public_repos'))}** | **{activity}** | **{n(u.get('followers'))}** |",''
+    ]
     if days:
-        peak=max(1,max(a['contributionCount'] for a in days));gap=474/len(days)
-        for y in (174,207,240): line(30,y,506,y)
-        for i,a in enumerate(days):
-            n=a['contributionCount'];h=max(3,n/peak*65)
-            box(round(31+i*gap,1),round(240-h,1),round(max(2,gap-4),1),round(h,1),green if n else '#30363d','none',2)
-        text(30,259,days[0]['date'][5:],10,muted);text(506,259,days[-1]['date'][5:],10,muted,400,'end')
-    else:
-        text(30,190,'Contribution data unavailable',14,muted);text(30,210,'See GitHub’s native contribution history below.',11,muted)
-    text(546,148,'Convertara / HTTP probe',13,white,700)
-    status=p['label'];color=green if status=='REACHABLE' else '#d29922' if status in ('UNAVAILABLE','NOT CHECKED') else '#ff7b72'
-    s.append(f'<circle cx="552" cy="171" r="4" fill="{color}"/>')
-    text(565,176,status,12,color,700)
-    line(546,188,810,188)
-    text(546,210,'HTTP status',12,muted);text(810,210,num(p.get('code')),13,white,700,'end')
-    text(546,233,'Response time',12,muted);text(810,233,str(p['ms'])+' ms' if p.get('ms') is not None else '—',13,white,700,'end')
-    text(546,259,'Point-in-time check · not an uptime SLA',10,muted)
-    s.append('</svg>')
-    return '\n'.join(s)+'\n'
+        # Render an actual data-derived chart as text, not an image.
+        chars='▁▂▃▄▅▆▇█'; peak=max(1,max(a['contributionCount'] for a in days))
+        spark=''.join('·' if not a['contributionCount'] else chars[min(7,(a['contributionCount']*7)//peak)] for a in days)
+        lines.extend([f"Daily activity · <code>{spark}</code> · {days[0]['date'][5:]} → {days[-1]['date'][5:]}",''])
+    lines.extend([
+        f"**[Convertara]({URL})** · {status} · HTTP \x60{n(p.get('code'))}\x60 · \x60{latency}\x60",'',
+        f"<sub>Last checked: {d['updated']}</sub>",'',
+        '<details>','<summary>Repository monitor · 4 projects</summary>','',
+        '| Repository | Last push (UTC) | Stars | Open issues + PRs |',
+        '| :--- | :---: | ---: | ---: |'
+    ])
+    labels={'Convertara':'Convertara','The-Lenny-Growth-Assistant':'Lenny Growth Assistant','Redis-Clone':'Redis Clone','Auth':'Auth'}
+    for name,*_ in PROJECTS:
+        r=d['repos'].get(name,{})
+        lines.append(f"| [{labels[name]}](https://github.com/{OWNER}/{name}) | {(r.get('pushed_at') or '—')[:10]} | {n(r.get('stargazers_count'))} | {n(r.get('open_issues_count'))} |")
+    lines.extend(['','</details>'])
+    return '\n'.join(lines)
 
 if __name__=='__main__':
-    (ROOT/'assets').mkdir(exist_ok=True)
-    (ROOT/'assets'/'control-room.svg').write_text(render(collect()),encoding='utf-8')
+    path=ROOT/'README.md'
+    original=path.read_text(encoding='utf-8')
+    start='<!-- TELEMETRY:START -->'
+    end='<!-- TELEMETRY:END -->'
+    if original.count(start)!=1 or original.count(end)!=1 or original.index(start)>original.index(end):
+        raise SystemExit('Expected exactly one ordered telemetry marker pair')
+    before, rest=original.split(start,1)
+    _, after=rest.split(end,1)
+    updated=before+start+'\n'+render(collect())+'\n'+end+after
+    path.write_text(updated,encoding='utf-8')

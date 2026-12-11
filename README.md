@@ -1,42 +1,66 @@
-<img src="assets/portfolio-header.svg" width="100%" alt="Sunny Kumar — Backend systems, full-stack products and applied AI. NIT Rourkela, B.Tech 2026." />
+# Sunny Kumar
 
-[LinkedIn](https://www.linkedin.com/in/sunny-kumar-620s) · [Email](mailto:sunnykumar23232@gmail.com) · [LeetCode](https://leetcode.com/u/Witcher2/) · [All repositories](https://github.com/SUNNYKUMAR1232?tab=repositories)
+**Software engineer** · Backend / Full-stack / Applied AI
 
-I build reliable backend services and AI-powered applications, with a focus on predictable execution, data integrity and developer experience. Previously worked on production software at Vivriti Capital and Voicedots AI.
+I build reliable APIs, AI-powered tools and systems that turn complex workflows into simple products. B.Tech, Electrical Engineering · NIT Rourkela · 2026.
 
-### Selected work
+[LinkedIn](https://www.linkedin.com/in/sunny-kumar-620s) &nbsp; / &nbsp; [Email](mailto:sunnykumar23232@gmail.com) &nbsp; / &nbsp; [LeetCode](https://leetcode.com/u/Witcher2/) &nbsp; / &nbsp; [Repositories](https://github.com/SUNNYKUMAR1232?tab=repositories)
 
-| Project | Engineering highlights |
+---
+
+### 01 / Selected work
+
+| Project | What it does |
 | :--- | :--- |
-| **[Convertara](https://github.com/SUNNYKUMAR1232/Convertara)**<br><sub>Media processing · [Live app](https://convertara.onrender.com/)</sub> | Natural-language file operations backed by deterministic execution, size-target optimization, Redis workers and SSE progress.<br>`TypeScript` `Node.js` `Next.js` `Redis` |
-| **[Lenny Growth Assistant](https://github.com/SUNNYKUMAR1232/The-Lenny-Growth-Assistant)**<br><sub>Applied AI</sub> | Evidence-grounded RAG with hybrid search, reranking, timestamped citations and persistent context.<br>`Python` `FastAPI` `pgvector` |
-| **[Redis Clone](https://github.com/SUNNYKUMAR1232/Redis-Clone)**<br><sub>Systems programming</sub> | Concurrent TCP server, custom hash table and non-blocking I/O.<br>`C++` `Linux` `Networking` |
-| **[Auth](https://github.com/SUNNYKUMAR1232/Auth)**<br><sub>Backend infrastructure</sub> | OAuth 2.0, role-based access control and protected endpoints.<br>`Node.js` `TypeScript` `PostgreSQL` |
+| **[Convertara](https://github.com/SUNNYKUMAR1232/Convertara)** · [Live ↗](https://convertara.onrender.com/) | Natural-language file processing with deterministic execution, Redis queues and SSE progress. |
+| **[Lenny Growth Assistant](https://github.com/SUNNYKUMAR1232/The-Lenny-Growth-Assistant)** | Evidence-grounded RAG with hybrid search, reranking and timestamped citations. |
+| **[Redis Clone](https://github.com/SUNNYKUMAR1232/Redis-Clone)** | Concurrent C++ datastore with non-blocking TCP I/O and custom hash tables. |
+| **[Auth](https://github.com/SUNNYKUMAR1232/Auth)** | OAuth 2.0, role-based access and protected backend APIs. |
 
-### Engineering experience
+### 02 / Experience
 
 **Voicedots AI** · AI Full-stack Developer  
-Built AI-powered question import from PDF, Excel and CSV; question-bank APIs, LaTeX editing and syllabus-aware generation.
+AI-powered document import, LaTeX question editors, question-bank APIs, syllabus-aware generation and CI/CD.
 
 **Vivriti Capital** · Software Engineer Intern  
-Delivered Java/Spring Boot APIs, operations dashboards, Excel reporting automation and AES-256 payload security.
+Spring Boot APIs, operations dashboards, automated reporting and AES-256 payload security.
 
-**NIT Rourkela** · B.Tech in Electrical Engineering, 2026
+### 03 / Activity monitor
 
-### Toolchain
+<!-- TELEMETRY:START -->
+| Public repos | Contributions · 30d | Followers |
+| :---: | :---: | :---: |
+| **27** | **228** | **1** |
 
-<img src="https://skillicons.dev/icons?i=java,spring,py,fastapi,ts,nodejs,cpp,react,nextjs,postgres,redis,docker,linux,git&amp;perline=7&amp;theme=dark" alt="Java, Spring, Python, FastAPI, TypeScript, Node.js, C++, React, Next.js, PostgreSQL, Redis, Docker, Linux and Git" />
+**[Convertara](https://convertara.onrender.com/)** · REACHABLE · HTTP `200` · `20196 ms`
 
-### Engineering activity
+<sub>Account and endpoint snapshot: 11 Dec 2026 · 19:17 UTC. Repository metrics retrieved at redesign.</sub>
 
-<img src="assets/control-room.svg" width="100%" alt="Hourly GitHub metrics, contribution history and Convertara endpoint probe" />
+<details>
+<summary>Repository monitor · 4 projects</summary>
 
-<sub>Updated by [GitHub Actions](https://github.com/SUNNYKUMAR1232/SUNNYKUMAR1232/actions/workflows/telemetry.yml). Hourly snapshots may be delayed; the HTTP check is not continuous uptime monitoring.</sub>
+| Repository | Last push (UTC) | Stars | Open issues + PRs |
+| :--- | :---: | ---: | ---: |
+| [Convertara](https://github.com/SUNNYKUMAR1232/Convertara) | 2026-08-25 | 0 | 0 |
+| [Lenny Growth Assistant](https://github.com/SUNNYKUMAR1232/The-Lenny-Growth-Assistant) | 2026-08-25 | 0 | 0 |
+| [Redis Clone](https://github.com/SUNNYKUMAR1232/Redis-Clone) | 2025-07-23 | 0 | 0 |
+| [Auth](https://github.com/SUNNYKUMAR1232/Auth) | 2025-06-20 | 0 | 0 |
 
-[![Workflow status](https://github.com/SUNNYKUMAR1232/SUNNYKUMAR1232/actions/workflows/telemetry.yml/badge.svg)](https://github.com/SUNNYKUMAR1232/SUNNYKUMAR1232/actions/workflows/telemetry.yml)
-[![Convertara last commit](https://img.shields.io/github/last-commit/SUNNYKUMAR1232/Convertara?style=flat-square&label=Convertara&color=6e9c43)](https://github.com/SUNNYKUMAR1232/Convertara/commits)
-[![Lenny last commit](https://img.shields.io/github/last-commit/SUNNYKUMAR1232/The-Lenny-Growth-Assistant?style=flat-square&label=Lenny&color=6e9c43)](https://github.com/SUNNYKUMAR1232/The-Lenny-Growth-Assistant/commits)
+</details>
+<!-- TELEMETRY:END -->
 
-**Competitive programming:** 800+ problems solved · 1700+ peak contest rating (self-reported). [LeetCode profile ↗](https://leetcode.com/u/Witcher2/)
+<sub>[Monitoring workflow](https://github.com/SUNNYKUMAR1232/SUNNYKUMAR1232/actions/workflows/telemetry.yml) · Hourly snapshots, not streaming. Endpoint checks measure reachability, not uptime SLA.</sub>
 
-[Explore my GitHub activity ↗](https://github.com/SUNNYKUMAR1232?tab=overview)
+### 04 / Toolkit
+
+`Java` `Spring Boot` `Python` `FastAPI` `TypeScript` `Node.js` `C++`  
+`React` `Next.js` `PostgreSQL` `Redis` `Docker` `Linux` `Git`
+
+<details>
+<summary>Competitive programming & more</summary>
+
+- 800+ problems solved and 1700+ peak LeetCode contest rating (self-reported milestones).
+- [LeetCode contest profile](https://leetcode.com/u/Witcher2/)
+- [GitHub contribution history](https://github.com/SUNNYKUMAR1232?tab=overview)
+
+</details>
