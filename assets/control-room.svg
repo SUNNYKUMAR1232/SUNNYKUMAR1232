@@ -1,1 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="292" viewBox="0 0 840 292"><rect x=".5" y=".5" width="839" height="291" rx="12" fill="#0d1117" stroke="#30363d"/><g font-family="Arial,Helvetica,sans-serif" fill="#e6edf3"><text x="18" y="25" font-size="11" fill="#9da7b3" font-weight="bold">ACTIVITY / PUBLIC SIGNALS</text><text x="822" y="25" font-size="10" fill="#9da7b3" text-anchor="end">AWAITING FIRST REFRESH</text><rect x="16" y="39" width="196" height="75" rx="8" fill="#161b22" stroke="#30363d"/><text x="28" y="60" font-size="12" fill="#9da7b3">Repositories</text><text x="28" y="94" font-size="26" font-weight="bold" fill="#e6edf3">—</text><rect x="220" y="39" width="196" height="75" rx="8" fill="#161b22" stroke="#30363d"/><text x="232" y="60" font-size="12" fill="#9da7b3">Followers</text><text x="232" y="94" font-size="26" font-weight="bold" fill="#e6edf3">—</text><rect x="424" y="39" width="196" height="75" rx="8" fill="#161b22" stroke="#30363d"/><text x="436" y="60" font-size="12" fill="#9da7b3">Contributions / 30d</text><text x="436" y="94" font-size="26" font-weight="bold" fill="#b6f36b">—</text><rect x="628" y="39" width="196" height="75" rx="8" fill="#161b22" stroke="#30363d"/><text x="640" y="60" font-size="12" fill="#9da7b3">Endpoint latency</text><text x="640" y="94" font-size="26" font-weight="bold" fill="#79c0ff">—</text><rect x="16" y="126" width="504" height="146" rx="8" fill="#161b22" stroke="#30363d"/><rect x="532" y="126" width="292" height="146" rx="8" fill="#161b22" stroke="#30363d"/><text x="30" y="148" font-size="13" font-weight="bold">Contribution history</text><text x="30" y="190" font-size="14" fill="#9da7b3">Awaiting first telemetry run</text><text x="30" y="210" font-size="11" fill="#9da7b3">See GitHub’s native contribution history below.</text><text x="546" y="148" font-size="13" font-weight="bold">Convertara / HTTP probe</text><text x="546" y="176" font-size="12" fill="#d29922">● NOT CHECKED</text><path d="M546 188H810" stroke="#30363d"/><text x="546" y="210" font-size="12" fill="#9da7b3">HTTP status</text><text x="810" y="210" font-size="13" text-anchor="end">—</text><text x="546" y="233" font-size="12" fill="#9da7b3">Response time</text><text x="810" y="233" font-size="13" text-anchor="end">—</text><text x="546" y="259" font-size="10" fill="#9da7b3">Point-in-time check · not an uptime SLA</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="292" viewBox="0 0 840 292" role="img"><title>Public engineering activity and endpoint monitoring</title>
+<rect x="0.5" y="0.5" width="839" height="291" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="18" y="25" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#9da7b3" font-weight="700" text-anchor="start">ACTIVITY / PUBLIC SIGNALS</text>
+<text x="822" y="25" font-family="Arial,Helvetica,sans-serif" font-size="10" fill="#9da7b3" font-weight="400" text-anchor="end">11 Dec 2026 · 19:17 UTC</text>
+<rect x="16" y="39" width="196" height="75" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="28" y="60" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#9da7b3" font-weight="400" text-anchor="start">Repositories</text>
+<text x="28" y="94" font-family="Arial,Helvetica,sans-serif" font-size="26" fill="#e6edf3" font-weight="700" text-anchor="start">27</text>
+<rect x="220" y="39" width="196" height="75" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="232" y="60" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#9da7b3" font-weight="400" text-anchor="start">Followers</text>
+<text x="232" y="94" font-family="Arial,Helvetica,sans-serif" font-size="26" fill="#e6edf3" font-weight="700" text-anchor="start">1</text>
+<rect x="424" y="39" width="196" height="75" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="436" y="60" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#9da7b3" font-weight="400" text-anchor="start">Contributions / 30d</text>
+<text x="436" y="94" font-family="Arial,Helvetica,sans-serif" font-size="26" fill="#b6f36b" font-weight="700" text-anchor="start">228</text>
+<rect x="628" y="39" width="196" height="75" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="640" y="60" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#9da7b3" font-weight="400" text-anchor="start">Endpoint latency</text>
+<text x="640" y="94" font-family="Arial,Helvetica,sans-serif" font-size="26" fill="#79c0ff" font-weight="700" text-anchor="start">20196 ms</text>
+<rect x="16" y="126" width="504" height="146" rx="8" fill="#161b22" stroke="#30363d"/>
+<rect x="532" y="126" width="292" height="146" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="30" y="148" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#e6edf3" font-weight="700" text-anchor="start">Contribution history</text>
+<text x="506" y="148" font-family="Arial,Helvetica,sans-serif" font-size="10" fill="#9da7b3" font-weight="400" text-anchor="end">Last 30 days</text>
+<path d="M30 174L506 174" stroke="#30363d"/>
+<path d="M30 207L506 207" stroke="#30363d"/>
+<path d="M30 240L506 240" stroke="#30363d"/>
+<rect x="31.0" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="46.8" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="62.6" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="78.4" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="94.2" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="110.0" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="125.8" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="141.6" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="157.4" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="173.2" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="189.0" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="204.8" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="220.6" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="236.4" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="252.2" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="268.0" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="283.8" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="299.6" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="315.4" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="331.2" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="347.0" y="237" width="11.8" height="3" rx="2" fill="#b6f36b" stroke="none"/>
+<rect x="362.8" y="235.2" width="11.8" height="4.8" rx="2" fill="#b6f36b" stroke="none"/>
+<rect x="378.6" y="237" width="11.8" height="3" rx="2" fill="#b6f36b" stroke="none"/>
+<rect x="394.4" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="410.2" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="426.0" y="237" width="11.8" height="3" rx="2" fill="#b6f36b" stroke="none"/>
+<rect x="441.8" y="175.0" width="11.8" height="65.0" rx="2" fill="#b6f36b" stroke="none"/>
+<rect x="457.6" y="237" width="11.8" height="3" rx="2" fill="#30363d" stroke="none"/>
+<rect x="473.4" y="237" width="11.8" height="3" rx="2" fill="#b6f36b" stroke="none"/>
+<rect x="489.2" y="235.9" width="11.8" height="4.1" rx="2" fill="#b6f36b" stroke="none"/>
+<text x="30" y="259" font-family="Arial,Helvetica,sans-serif" font-size="10" fill="#9da7b3" font-weight="400" text-anchor="start">11-12</text>
+<text x="506" y="259" font-family="Arial,Helvetica,sans-serif" font-size="10" fill="#9da7b3" font-weight="400" text-anchor="end">12-11</text>
+<text x="546" y="148" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#e6edf3" font-weight="700" text-anchor="start">Convertara / HTTP probe</text>
+<circle cx="552" cy="171" r="4" fill="#b6f36b"/>
+<text x="565" y="176" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#b6f36b" font-weight="700" text-anchor="start">REACHABLE</text>
+<path d="M546 188L810 188" stroke="#30363d"/>
+<text x="546" y="210" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#9da7b3" font-weight="400" text-anchor="start">HTTP status</text>
+<text x="810" y="210" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#e6edf3" font-weight="700" text-anchor="end">200</text>
+<text x="546" y="233" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#9da7b3" font-weight="400" text-anchor="start">Response time</text>
+<text x="810" y="233" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#e6edf3" font-weight="700" text-anchor="end">20196 ms</text>
+<text x="546" y="259" font-family="Arial,Helvetica,sans-serif" font-size="10" fill="#9da7b3" font-weight="400" text-anchor="start">Point-in-time check · not an uptime SLA</text>
+</svg>
