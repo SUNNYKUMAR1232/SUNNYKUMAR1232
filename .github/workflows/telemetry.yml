@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/refresh_dashboard.py'
+      - '.github/workflows/telemetry.yml'
 permissions:
   contents: write
 concurrency:

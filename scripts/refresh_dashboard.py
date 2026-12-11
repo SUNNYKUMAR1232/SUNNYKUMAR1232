@@ -45,51 +45,41 @@ def collect():
     return data
 
 def render(d):
-    s=['<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="820" viewBox="0 0 1100 820" role="img"><title>Sunny Kumar | Engineering Control Room</title><defs><linearGradient id="hero" x2="1" y2="1"><stop stop-color="#101d31"/><stop offset="1" stop-color="#1b1630"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#8297c5" opacity=".075"/></pattern></defs>']
-    def rect(x,y,w,h,f='#111827',stroke='#253047',r=12): s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{f}" stroke="{stroke}"/>')
-    def txt(x,y,t,size=13,c='#dce6f6',weight=400,anchor='start',mono=False):
-        font='DejaVu Sans Mono,monospace' if mono else 'DejaVu Sans,Arial,sans-serif'
-        s.append(f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}" fill="{c}">{html.escape(str(t))}</text>')
-    def dot(x,y,c): s.append(f'<circle cx="{x}" cy="{y}" r="4" fill="{c}"/>')
-    def line(x,y,x2,y2): s.append(f'<path d="M{x} {y}L{x2} {y2}" stroke="#24324a"/>')
-    def count(v): return '—' if v is None else str(v)
-    cyan='#39e7d0';muted='#8799b5';violet='#a78bfa';white='#edf4ff'
-    rect(1,1,1098,818,'#090e19','#273349',18)
-    rect(20,20,1060,184,'url(#hero)','#28364d',13);rect(21,21,1058,182,'url(#grid)','none')
-    rect(40,36,36,36,'#153e40','#286565',9);txt(58,60,'>_',17,cyan,700,'middle',True)
-    txt(88,50,'SUNNY / SYSTEMS',12,white,700,mono=True);txt(88,66,'PERSONAL ENGINEERING CONSOLE',10,muted,mono=True)
-    dot(814,51,cyan);txt(826,55,'PUBLIC TELEMETRY',11,cyan,700,mono=True);txt(1057,72,'SNAPSHOT / v3',10,muted,anchor='end',mono=True)
-    txt(42,123,'Sunny Kumar',44,white,700);txt(44,151,'BACKEND  /  FULL-STACK  /  APPLIED AI',16,cyan,700,mono=True)
-    txt(44,179,'NIT Rourkela · B.Tech 2026  /  Build. Measure. Improve.',13,muted)
-    line(725,89,725,181);txt(748,106,'ENGINEERING FOCUS',10,muted,700,mono=True)
-    for y,label,c in [(129,'Scalable APIs',cyan),(150,'AI / RAG systems',violet),(171,'Developer infrastructure','#fbbf24')]: dot(751,y-4,c);txt(765,y,label,13,white,600)
-    txt(20,234,'01 / OVERVIEW',12,muted,700,mono=True);txt(1080,234,d['updated'],11,muted,anchor='end',mono=True)
-    repos=d['repos'];user=d['user'];p=d['probe'];days=d['days']
-    pc='#34d399' if p['label']=='REACHABLE' else '#fbbf24' if p['label'] in ('UNAVAILABLE','NOT CHECKED') else '#fb7185'
-    cards=[('PUBLIC REPOS',count(user.get('public_repos')),'GitHub account',cyan),('FOLLOWERS',count(user.get('followers')),'GitHub account',violet),('TRACKED STARS',count(sum(r.get('stargazers_count',0) for r in repos.values()) if len(repos)==len(PROJECTS) else None),'4 selected projects','#fbbf24'),('HTTP PROBE',count(p.get('code')),'Convertara · '+p['label'],pc)]
-    for i,(label,val,sub,c) in enumerate(cards):
-        x=20+i*270;rect(x,246,250,104,'#101827');rect(x+14,260,4,16,c,c,2);txt(x+25,272,label,11,muted,700,mono=True);txt(x+16,311,val,29,c,700,mono=True);txt(x+16,334,sub,11,muted)
-    rect(20,370,690,246);rect(730,370,350,246)
-    txt(39,396,'02 / CONTRIBUTIONS',12,white,700,mono=True);txt(691,396,'LAST 30 DAYS',10,muted,anchor='end',mono=True)
-    txt(39,429,f'{sum(v["contributionCount"] for v in days)} contributions' if days else 'Activity data pending',24,cyan,700)
-    for y in (465,515,565): line(40,y,690,y)
+    s=['<svg xmlns="http://www.w3.org/2000/svg" width="840" height="292" viewBox="0 0 840 292" role="img"><title>Public engineering activity and endpoint monitoring</title>']
+    def box(x,y,w,h,fill='#161b22',stroke='#30363d',r=8):
+        s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}"/>')
+    def text(x,y,value,size=13,color='#e6edf3',weight=400,anchor='start'):
+        s.append(f'<text x="{x}" y="{y}" font-family="Arial,Helvetica,sans-serif" font-size="{size}" fill="{color}" font-weight="{weight}" text-anchor="{anchor}">{html.escape(str(value))}</text>')
+    def line(x,y,x2,y2):
+        s.append(f'<path d="M{x} {y}L{x2} {y2}" stroke="#30363d"/>')
+    def num(v): return '—' if v is None else str(v)
+    muted='#9da7b3'; green='#b6f36b'; white='#e6edf3'; blue='#79c0ff'
+    box(.5,.5,839,291,'#0d1117','#30363d',12)
+    text(18,25,'ACTIVITY / PUBLIC SIGNALS',11,muted,700)
+    text(822,25,d['updated'],10,muted,400,'end')
+    u=d['user'];r=d['repos'];days=d['days'];p=d['probe']
+    for x,label,value,color in [(16,'Repositories',num(u.get('public_repos')),white),(220,'Followers',num(u.get('followers')),white),(424,'Contributions / 30d',num(sum(a['contributionCount'] for a in days) if days else None),green),(628,'Endpoint latency',str(p['ms'])+' ms' if p.get('ms') is not None else '—',blue)]:
+        box(x,39,196,75);text(x+12,60,label,12,muted);text(x+12,94,value,26,color,700)
+    box(16,126,504,146);box(532,126,292,146)
+    text(30,148,'Contribution history',13,white,700)
+    text(506,148,'Last 30 days',10,muted,400,'end')
     if days:
-        m=max(1,max(v['contributionCount'] for v in days));gap=650/len(days)
-        for i,v in enumerate(days):
-            n=v['contributionCount'];h=max(3,n/m*100) if n else 2;rect(round(42+i*gap,1),round(565-h,1),round(max(2,gap-5),1),round(h,1),cyan if n else '#28374e','none',2)
-        txt(40,585,days[0]['date'][5:],11,muted,mono=True);txt(690,585,days[-1]['date'][5:],11,muted,anchor='end',mono=True)
+        peak=max(1,max(a['contributionCount'] for a in days));gap=474/len(days)
+        for y in (174,207,240): line(30,y,506,y)
+        for i,a in enumerate(days):
+            n=a['contributionCount'];h=max(3,n/peak*65)
+            box(round(31+i*gap,1),round(240-h,1),round(max(2,gap-4),1),round(h,1),green if n else '#30363d','none',2)
+        text(30,259,days[0]['date'][5:],10,muted);text(506,259,days[-1]['date'][5:],10,muted,400,'end')
     else:
-        rect(166,481,397,53,'#0b1220');txt(365,503,'AWAITING CONTRIBUTION SYNC',12,muted,700,'middle',True);txt(365,521,'No invented activity values',11,muted,anchor='middle')
-    txt(750,396,'03 / ENDPOINT PROBE',12,white,700,mono=True);txt(750,424,'Convertara',20,white,700);txt(750,444,'Public HTTP check',12,muted)
-    dot(754,470,pc);txt(768,474,p['label'],13,pc,700,mono=True);line(750,486,1060,486)
-    txt(750,509,'HTTP STATUS',11,muted,mono=True);txt(1060,509,count(p.get('code')),14,white,700,'end',True)
-    txt(750,534,'RESPONSE TIME',11,muted,mono=True);txt(1060,534,str(p['ms'])+' ms' if p.get('ms') is not None else '—',14,white,700,'end',True)
-    line(750,548,1060,548);txt(750,570,'Refresh: hourly schedule',11,muted);txt(750,589,'Reachability only · not uptime SLA',11,muted)
-    rect(20,635,1060,159);txt(39,660,'04 / PROJECT REGISTRY',12,white,700,mono=True);txt(1059,660,'PUBLIC REPOSITORIES',10,muted,anchor='end',mono=True)
-    for x,label in [(40,'REPOSITORY'),(525,'DOMAIN'),(709,'STARS'),(802,'OPEN*'),(1057,'LAST PUSH')]:txt(x,679,label,10,muted,700,'end' if x==1057 else 'start',True)
-    for i,(name,domain,c) in enumerate(PROJECTS):
-        y=700+i*25;line(39,y-13,1060,y-13);dot(44,y-4,c);txt(56,y,name,12,white,600);txt(525,y,domain,11,c,mono=True);r=repos.get(name,{});txt(709,y,count(r.get('stargazers_count')),12,white,mono=True);txt(802,y,count(r.get('open_issues_count')),12,white,mono=True);txt(1057,y,(r.get('pushed_at') or '—')[:10],11,muted,anchor='end',mono=True)
-    txt(21,810,'* Open issues + pull requests / Cached snapshots, not live streaming',10,muted,mono=True);txt(1078,810,'GITHUB API + HTTP',10,muted,anchor='end',mono=True)
+        text(30,190,'Contribution data unavailable',14,muted);text(30,210,'See GitHub’s native contribution history below.',11,muted)
+    text(546,148,'Convertara / HTTP probe',13,white,700)
+    status=p['label'];color=green if status=='REACHABLE' else '#d29922' if status in ('UNAVAILABLE','NOT CHECKED') else '#ff7b72'
+    s.append(f'<circle cx="552" cy="171" r="4" fill="{color}"/>')
+    text(565,176,status,12,color,700)
+    line(546,188,810,188)
+    text(546,210,'HTTP status',12,muted);text(810,210,num(p.get('code')),13,white,700,'end')
+    text(546,233,'Response time',12,muted);text(810,233,str(p['ms'])+' ms' if p.get('ms') is not None else '—',13,white,700,'end')
+    text(546,259,'Point-in-time check · not an uptime SLA',10,muted)
     s.append('</svg>')
     return '\n'.join(s)+'\n'
 
