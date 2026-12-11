@@ -32,9 +32,11 @@ Spring Boot APIs, operations dashboards, automated reporting and AES-256 payload
 | :---: | :---: | :---: |
 | **27** | **228** | **1** |
 
-**[Convertara](https://convertara.onrender.com/)** · REACHABLE · HTTP `200` · `20196 ms`
+Daily activity · <code>····················▁▁▁··▁█·▁▁</code> · 11-12 → 12-11
 
-<sub>Account and endpoint snapshot: 11 Dec 2026 · 19:17 UTC. Repository metrics retrieved at redesign.</sub>
+**[Convertara](https://convertara.onrender.com/)** · Reachable · HTTP `200` · `166 ms`
+
+<sub>Last checked: 11 Dec 2026 · 19:22 UTC</sub>
 
 <details>
 <summary>Repository monitor · 4 projects</summary>
