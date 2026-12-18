@@ -34,9 +34,9 @@ Spring Boot APIs, operations dashboards, automated reporting and AES-256 payload
 
 Daily activity · <code>·············▁▁▁··▁▆·▁▁▃█▂▁···</code> · 11-19 → 12-18
 
-**[Convertara](https://convertara.onrender.com/)** · No response · HTTP `—` · `—`
+**[Convertara](https://convertara.onrender.com/)** · HTTP error · HTTP `503` · `308 ms`
 
-<sub>Last checked: 18 Dec 2026 · 13:49 UTC</sub>
+<sub>Last checked: 18 Dec 2026 · 18:51 UTC</sub>
 
 <details>
 <summary>Repository monitor · 4 projects</summary>
